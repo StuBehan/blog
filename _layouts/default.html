@@ -5,6 +5,7 @@
     <header class="top">
       <a class="brand" href="{{ '/' | relative_url }}">{{ site.author | escape }} <span aria-hidden="true">✦</span></a>
       <nav aria-label="Main">
+        <a href="{{ '/writing/' | relative_url }}"{% if page.url == "/writing/" %} aria-current="page"{% endif %}>Writing</a>
         <a href="{{ '/about/' | relative_url }}">About</a>
         <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
       </nav>

@@ -1,0 +1,81 @@
+---
+layout: default
+title: Writing
+description: All articles by Stuart Behan, from AI coding tools to the running costs of a plug-in hybrid.
+permalink: /writing/
+---
+<section class="writing">
+  <h1 class="post-title">Writing<span>.</span></h1>
+  <div id="filters" hidden>
+    <input type="search" aria-label="Search articles" placeholder="Search articles…" id="query">
+    <select id="category" aria-label="Filter by category">
+      <option value="">All categories</option>
+      {% assign categories = site.categories | sort %}
+      {% for pair in categories %}
+        {% assign name = pair[0] %}
+        <option value="{{ name | escape }}">{{ name | replace: '-', ' ' | capitalize | replace: 'Ai ', 'AI ' | escape }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="summary"><span role="status" id="count"></span><button hidden type="button" id="reset">Clear filters</button></div>
+  {% for post in site.posts %}
+    {% assign year = post.date | date: "%Y" %}
+    {% if year != previous_year %}
+      <h2 class="year">{{ year }}</h2>
+      {% assign previous_year = year %}
+    {% endif %}
+    {% assign words = post.content | strip_html | number_of_words %}
+    {% assign minutes = words | plus: 199 | divided_by: 200 | floor | at_least: 1 %}
+    {% assign audio = '/assets/audio/' | append: post.slug | append: '.mp3' %}
+    {% assign recording = false %}
+    {% for file in site.static_files %}
+      {% if file.path == audio %}{% assign recording = true %}{% break %}{% endif %}
+    {% endfor %}
+    <a class="entry" href="{{ post.url | relative_url }}" data-year="{{ year }}" data-tags="{{ post.categories | jsonify | escape }}" data-body="{{ post.content | strip_html | normalize_whitespace | escape }}">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d %b %Y" }}</time>
+      <div>
+        <h3>{{ post.title | escape }}</h3>
+        <div class="details">
+          {% for category in post.categories %}<span>{{ category | replace: '-', ' ' | capitalize | replace: 'Ai ', 'AI ' | escape }}</span>{% endfor %}
+          <span>{{ minutes }} min read</span>
+          {% if recording %}<span class="listen" title="StackVox narration available">▶︎ Audio</span>{% endif %}
+        </div>
+      </div>
+      <span aria-hidden="true">↗</span>
+    </a>
+  {% endfor %}
+</section>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const query = byId('query'), category = byId('category'), reset = byId('reset');
+  const entries = Array.from(document.querySelectorAll('.entry'), el => ({
+    el, tags: JSON.parse(el.dataset.tags),
+    text: (el.textContent + ' ' + el.dataset.body).toLowerCase()
+  }));
+  function filter() {
+    const terms = query.value.trim().toLowerCase().split(/\s+/);
+    const years = new Set();
+    let matches = 0;
+    for (const {el, tags, text} of entries) {
+      el.hidden = (category.value && !tags.includes(category.value)) || !terms.every(term => text.includes(term));
+      if (!el.hidden) {
+        matches++;
+        years.add(el.dataset.year);
+      }
+    }
+    document.querySelectorAll('.year').forEach(h => h.hidden = !years.has(h.textContent));
+    byId('count').textContent = matches ? matches + (matches === 1 ? ' article' : ' articles') : 'No matching articles';
+    reset.hidden = !category.value && !query.value;
+  }
+  query.addEventListener('input', filter);
+  category.addEventListener('change', filter);
+  reset.addEventListener('click', () => {
+    query.value = category.value = '';
+    filter();
+    query.focus();
+  });
+  byId('filters').hidden = false;
+  filter();
+})();
+</script>

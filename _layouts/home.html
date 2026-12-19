@@ -32,12 +32,5 @@ layout: default
   </a>
 </div>
 <p class="intro">I’m Stu, a lead software engineer working on APIs, MCP and agent permissions. I also help build these open-source tools.</p>
-{% if site.posts.size > 2 %}
-<section class="archive">
-  <h2>Earlier writing</h2>
-  {% for post in site.posts offset:2 %}
-  <a href="{{ post.url | relative_url }}"><small>{{ post.date | date: "%d %b %Y" }}</small>{{ post.title | escape }}</a>
-  {% endfor %}
-</section>
-{% endif %}
+<a class="all-writing" href="{{ '/writing/' | relative_url }}">View all writing →</a>
 {{ content }}
