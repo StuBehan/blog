@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{% assign latest = site.posts.first %}
+{% if latest %}
+<a class="feature" href="{{ latest.url | relative_url }}">
+  {% include sun.svg %}
+  <div>
+    <small><span>Latest writing</span>　{{ latest.date | date: "%d %b %Y" }}</small>
+    <h1>{{ latest.title | escape }}</h1>
+    <b>Read the post ↗</b>
+  </div>
+</a>
+{% endif %}
+<div class="grid">
+  {% assign older = site.posts[1] %}
+  {% if older %}
+  <a href="{{ older.url | relative_url }}">
+    <small>More writing</small>
+    <h2>{{ older.title | escape }} ↗</h2>
+  </a>
+  {% endif %}
+  <a class="vox" href="https://github.com/StackOneHQ/stackvox">
+    <small>Python · Maintainer</small>
+    {% include wave.svg %}
+    <h2>stackvox ↗</h2>
+  </a>
+  <a class="nudge" href="https://github.com/StackOneHQ/stack-nudge">
+    <small>macOS · Contributor</small>
+    {% include nudge.svg %}
+    <h2>stack-nudge ↗</h2>
+  </a>
+</div>
+<p class="intro">I’m Stu, a lead software engineer working on APIs, MCP and agent permissions. I also help build these open-source tools.</p>
+{% if site.posts.size > 2 %}
+<section class="archive">
+  <h2>Earlier writing</h2>
+  {% for post in site.posts offset:2 %}
+  <a href="{{ post.url | relative_url }}"><small>{{ post.date | date: "%d %b %Y" }}</small>{{ post.title | escape }}</a>
+  {% endfor %}
+</section>
+{% endif %}
+{{ content }}

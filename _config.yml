@@ -2,7 +2,7 @@ title: behan.codes
 # Add a personal contact email here if you want one shown in the footer.
 email:
 description: >-
-    Notes, write-ups, and things worth remembering.
+    Stuart Behan writes about building APIs, MCP, local AI and the things he measures along the way.
 author: Stuart Behan
 # The site is served at the root of a custom domain (behan.codes), so the
 # baseurl is empty. The GitHub Actions build detects the custom domain and
